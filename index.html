@@ -1,11 +1,110 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
     <title>Rio Explorer</title>
 </head>
-<body>
 
+<body>
+    <!-- cabecalho do site  -->
+    <header class="cabecalho">
+        <img src="assets/icons/logo-completo.svg" alt="Logo do Rio Explorer">
+        <div class="texto-cabecalho">
+            <h1>Rio Explorer</h1>
+            <p>Explore a Cidade Maravilhosa</p>
+        </div>
+    </header>
+
+    <!-- conteudo principal do site  -->
+    <div class="conteudo-principal">
+        <!-- barra lateral com filtros e listagem dos pontos turisticos -->
+        <aside class="barra-lateral">
+            <!-- cabecalho da barra lateral -->
+            <section class="apresentacao">
+                <h2>Explore o Rio de Janeiro</h2>
+                <p>Descubra os principais pontos turísticos e atrações da cidade.</p>
+            </section>
+            <!-- filtro de categorias -->
+            <section class="categorias">
+                <button type="button" class="filtro-categoria ativo">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-todos.svg" alt="">
+                        <span>Todos</span>
+                    </div>
+                    <span class="quantidade">17</span>
+                </button>
+
+                <button type="button" class="filtro-categoria">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-museus.svg" alt="">
+                        <span>Museus</span>
+                    </div>
+                    <span class="quantidade">3</span>
+                </button>
+
+                <button type="button" class="filtro-categoria">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-parques.svg" alt="">
+                        <span>Parques</span>
+                    </div>
+                    <span class="quantidade">2</span>
+                </button>
+
+                <button type="button" class="filtro-categoria">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-monumentos.svg" alt="">
+                        <span>Monumentos</span>
+                    </div>
+                    <span class="quantidade">2</span>
+                </button>
+
+                <button type="button" class="filtro-categoria">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-pontes.svg" alt="">
+                        <span>Pontes</span>
+                    </div>
+                    <span class="quantidade">1</span>
+                </button>
+
+                <button type="button" class="filtro-categoria">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-cultura.svg" alt="">
+                        <span>Cultura</span>
+                    </div>
+                    <span class="quantidade">2</span>
+                </button>
+
+                <button type="button" class="filtro-categoria">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-praias.svg" alt="">
+                        <span>Praias</span>
+                    </div>
+                    <span class="quantidade">4</span>
+                </button>
+
+                <button type="button" class="filtro-categoria">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-estadios.svg" alt="">
+                        <span>Estádios</span>
+                    </div>
+                    <span class="quantidade">3</span>
+                </button>
+            </section>
+            <!-- pontos turisticos listados -->
+            <section class="lista">
+            </section>
+        </aside>
+        <!-- mapa principal -->
+        <main class="mapa-principal">
+            <div id="map"></div>
+        </main>
+    </div>
 </body>
+
 </html>
