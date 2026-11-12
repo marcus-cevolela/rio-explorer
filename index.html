@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <title>Rio Explorer</title>
 </head>
 
@@ -97,7 +98,7 @@
                 </button>
             </section>
             <!-- pontos turisticos listados -->
-            <section class="lista">
+            <section class="lista" id="lista-pontos">
             </section>
         </aside>
         <!-- mapa principal -->
@@ -105,6 +106,10 @@
             <div id="map"></div>
         </main>
     </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/main.js"></script>
 </body>
 
 </html>
