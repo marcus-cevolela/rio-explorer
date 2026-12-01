@@ -1,11 +1,121 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <title>Rio Explorer</title>
 </head>
-<body>
 
+<body>
+    <!-- cabecalho do site  -->
+    <header class="cabecalho">
+        <img src="assets/icons/logo-completo.svg" alt="Logo do Rio Explorer">
+        <div class="texto-cabecalho">
+            <h1>Rio Explorer</h1>
+            <p>Explore a Cidade Maravilhosa</p>
+        </div>
+    </header>
+
+    <!-- conteudo principal do site  -->
+    <div class="conteudo-principal">
+        <!-- barra lateral com filtros e listagem dos pontos turisticos -->
+        <aside class="barra-lateral">
+            <!-- cabecalho da barra lateral -->
+            <section class="apresentacao">
+                <h2>Explore o Rio de Janeiro</h2>
+                <p>Descubra os principais pontos turísticos e atrações da cidade.</p>
+            </section>
+            <!-- filtro de categorias -->
+            <section class="categorias">
+                <button type="button" class="filtro-categoria ativo" data-categoria="Todos">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-todos.svg" alt="">
+                        <span>Todos</span>
+                    </div>
+                    <span class="quantidade">17</span>
+                </button>
+
+                <button type="button" class="filtro-categoria" data-categoria="Museus">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-museus.svg" alt="">
+                        <span>Museus</span>
+                    </div>
+                    <span class="quantidade">3</span>
+                </button>
+
+                <button type="button" class="filtro-categoria" data-categoria="Parques">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-parques.svg" alt="">
+                        <span>Parques</span>
+                    </div>
+                    <span class="quantidade">2</span>
+                </button>
+
+                <button type="button" class="filtro-categoria" data-categoria="Monumentos">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-monumentos.svg" alt="">
+                        <span>Monumentos</span>
+                    </div>
+                    <span class="quantidade">2</span>
+                </button>
+
+                <button type="button" class="filtro-categoria" data-categoria="Pontes">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-pontes.svg" alt="">
+                        <span>Pontes</span>
+                    </div>
+                    <span class="quantidade">1</span>
+                </button>
+
+                <button type="button" class="filtro-categoria" data-categoria="Cultura">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-cultura.svg" alt="">
+                        <span>Cultura</span>
+                    </div>
+                    <span class="quantidade">2</span>
+                </button>
+
+                <button type="button" class="filtro-categoria" data-categoria="Praias">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-praias.svg" alt="">
+                        <span>Praias</span>
+                    </div>
+                    <span class="quantidade">4</span>
+                </button>
+
+                <button type="button" class="filtro-categoria" data-categoria="Estádios">
+                    <div class="filtro-nome">
+                        <img src="assets/icons/categoria-estadios.svg" alt="">
+                        <span>Estádios</span>
+                    </div>
+                    <span class="quantidade">3</span>
+                </button>
+            </section>
+            <!-- pontos turisticos listados -->
+            <section class="lista" id="lista-pontos">
+                <div class="lista-cabecalho">
+                    <strong id="total-pontos">0 locais</strong>
+                    <span id="categoria-atual">em todas as categorias</span>
+                </div>
+
+                <div class="lista-itens" id="lista-itens"></div>
+            </section>
+        </aside>
+        <!-- mapa principal -->
+        <main class="mapa-principal">
+            <div id="map"></div>
+        </main>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/main.js"></script>
 </body>
+
 </html>

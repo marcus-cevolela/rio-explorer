@@ -1,0 +1,332 @@
+/* RESET E CONFIGURAÇÕES GERAIS */
+
+/* Reset CSS pra remover os estilos padrões do navegador */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuração básica da página */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Archivo', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* CABEÇALHO */
+
+.cabecalho {
+    height: 72px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DADBD6;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+}
+
+.cabecalho img {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0
+}
+
+.texto-cabecalho {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.texto-cabecalho h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #262626;
+}
+
+.texto-cabecalho p {
+    font-size: 16px;
+    font-weight: 400;
+    color: #5F625C;
+}
+
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo-principal {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+
+/* BARRA LATERAL */
+
+.barra-lateral {
+    width: 420px;
+    flex-shrink: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Apresentação */
+
+.apresentacao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.apresentacao h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #262626;
+    text-align: center;
+}
+
+.apresentacao p {
+    font-size: 16px;
+    font-weight: 400;
+    color: #5F625C;
+    text-align: center;
+}
+
+
+/* FILTROS DE CATEGORIAS */
+
+.categorias {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.filtro-categoria {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #DADBD6;
+    border-radius: 4px;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    gap: 8px;
+}
+
+.filtro-categoria img {
+    width: 20px;
+    height: 20px;
+}
+
+.filtro-categoria.ativo {
+    background: #1565A6;
+    color: #FFFFFF;
+    border-color: #1565A6;
+}
+
+.filtro-nome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Área da listagem */
+.lista {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin-top: 20px;
+}
+
+/* Cabeçalho da lista */
+.lista-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #DADBD6;
+    flex-shrink: 0;
+}
+
+.lista-cabecalho strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: #262626;
+}
+
+.lista-cabecalho span {
+    font-size: 13px;
+    color: #5F625C;
+}
+
+/* Rolagem independente dos cards */
+.lista-itens {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.card-ponto {
+    cursor: pointer;
+    padding: 12px 10px;
+    border-bottom: 1px solid #DADBD6;
+    transition: background-color 0.2s ease;
+}
+
+/* CARD SELECIONADO */
+.card-ponto.selecionado {
+    background-color: #EAF2F9;
+}
+
+
+/* MAPA */
+
+.mapa-principal {
+    flex: 1;
+    background: blue;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* POPUPS DO LEAFLET */
+
+.leaflet-popup-content-wrapper {
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-content {
+    width: 360px !important;
+    margin: 0;
+    font-family: 'Archivo', sans-serif;
+}
+
+.leaflet-popup-tip {
+    background: #FFFFFF;
+}
+
+/* Conteúdo do popup */
+.popup-conteudo {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Imagem ocupando toda a largura */
+.popup-imagem {
+    width: 100%;
+    height: 156px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Informações da atração */
+.popup-informacoes {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 20px;
+    gap: 4px;
+}
+
+/* Categoria */
+.popup-categoria {
+    color: #1565A6;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Nome */
+.popup-informacoes h3 {
+    color: #262626;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Endereço */
+.popup-endereco {
+    color: #777777;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Descrição */
+.popup-descricao {
+    color: #262626;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 6px 0 0;
+    line-height: 1.4;
+}
+
+/* Botão de fechar */
+.leaflet-container a.leaflet-popup-close-button {
+    top: 10px;
+    right: 10px;
+    color: #5F625C;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+
+/* CARDS DOS PONTOS TURÍSTICOS */
+
+/* Card */
+.card-ponto {
+    padding: 16px 0;
+    border-bottom: 1px solid #DADBD6;
+}
+
+/* Nome da atração */
+.card-ponto h3 {
+    display: inline;
+    font-size: 18px;
+    font-weight: 700;
+    color: #262626;
+}
+
+/* Categoria */
+.card-categoria {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1565A6;
+}
+
+/* Endereço */
+.card-endereco {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #5F625C;
+}
+
+/* Descrição */
+.card-descricao {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #262626;
+}
+
