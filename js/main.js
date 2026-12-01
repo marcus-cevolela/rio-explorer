@@ -1,4 +1,5 @@
-// Catálogo oficial dos 17 pontos turísticos
+// CATÁLOGO OFICIAL DOS 17 PONTOS TURÍSTICOS
+
 const pontosTuristicos = [
     // Museus
     {
@@ -117,8 +118,138 @@ const pontosTuristicos = [
     }
 ];
 
-// Armazena os pontos encontrados no Nominatim
+
+// ELEMENTOS DA LISTA
+
+const listaPontos = document.getElementById("lista-itens");
+const totalPontos = document.getElementById("total-pontos");
+const categoriaAtual = document.getElementById("categoria-atual");
+const botoesCategoria = document.querySelectorAll(".filtro-categoria");
+
+// Guarda a categoria selecionada
+let categoriaSelecionada = "Todos";
+
+
+// PONTOS ENCONTRADOS NA API
+
 const pontosEncontrados = [];
+
+
+// CARD SELECIONADO
+
+// Guarda o último card selecionado
+let cardSelecionado = null;
+
+// Seleciona um card pelo nome da atração
+function selecionarCard(nome) {
+    if (cardSelecionado) {
+        cardSelecionado.classList.remove("selecionado");
+    }
+
+    const cards = document.querySelectorAll(".card-ponto");
+
+    const card = Array.from(cards).find(card => {
+        return card.dataset.nome === nome;
+    });
+
+    if (!card) {
+        cardSelecionado = null;
+        return;
+    }
+
+    card.classList.add("selecionado");
+    cardSelecionado = card;
+}
+
+
+// CARDS DOS PONTOS TURÍSTICOS
+
+// Adiciona um ponto turístico à lista
+function adicionarCard(ponto) {
+    const card = document.createElement("article");
+    card.classList.add("card-ponto");
+
+    // Identifica a categoria e o nome do card
+    card.dataset.categoria = ponto.categoria;
+    card.dataset.nome = ponto.nome;
+
+    card.innerHTML = `
+        <h3>
+            ${ponto.nome}
+            <span class="card-categoria">— ${ponto.categoria}</span>
+        </h3>
+
+        <p class="card-endereco">${ponto.endereco}</p>
+
+        <p class="card-descricao">${ponto.descricao}</p>
+    `;
+
+    listaPontos.appendChild(card);
+
+    // Abre o popup e destaca o card selecionado
+    card.addEventListener("click", () => {
+        selecionarCard(ponto.nome);
+        abrirPopupPonto(ponto.nome);
+    });
+
+    // Aplica o filtro atual ao novo card
+    aplicarFiltro(categoriaSelecionada);
+}
+
+
+// FILTROS DE CATEGORIAS
+
+// Filtra os pontos turísticos pela categoria
+function aplicarFiltro(categoria) {
+    categoriaSelecionada = categoria;
+
+    // Filtra os cards da lista
+    const cards = document.querySelectorAll(".card-ponto");
+
+    cards.forEach(card => {
+        if (categoria === "Todos" || card.dataset.categoria === categoria) {
+            card.hidden = false;
+        } else {
+            card.hidden = true;
+        }
+    });
+
+    // Obtém os pontos correspondentes à categoria
+    const pontosFiltrados = categoria === "Todos"
+        ? pontosEncontrados
+        : pontosEncontrados.filter(ponto => ponto.categoria === categoria);
+
+    // Atualiza a quantidade de locais exibidos
+    totalPontos.textContent = `${pontosFiltrados.length} locais`;
+
+    // Atualiza o texto da categoria
+    categoriaAtual.textContent = categoria === "Todos"
+        ? "em todas as categorias"
+        : `em ${categoria}`;
+
+    // Atualiza os marcadores do mapa
+    filtrarMarcadores(categoria);
+}
+
+// Configura os botões de filtro
+botoesCategoria.forEach(botao => {
+    botao.addEventListener("click", () => {
+
+        // Remove o estado ativo dos outros botões
+        botoesCategoria.forEach(botao => {
+            botao.classList.remove("ativo");
+        });
+
+        // Ativa o botão selecionado
+        botao.classList.add("ativo");
+
+        // Aplica o filtro escolhido
+        aplicarFiltro(botao.dataset.categoria);
+    });
+});
+
+
+// CARREGAMENTO DOS PONTOS TURÍSTICOS
 
 async function carregarPontosTuristicos() {
     for (const ponto of pontosTuristicos) {
@@ -137,8 +268,9 @@ async function carregarPontosTuristicos() {
 
                 pontosEncontrados.push(pontoEncontrado);
 
-                // Exibe o marcador assim que a atração é encontrada
+                // Exibe o marcador e adiciona o card assim que a atração é encontrada
                 criarMarcadores([pontoEncontrado]);
+                adicionarCard(pontoEncontrado);
 
                 console.log("Encontrado:", ponto.nome);
             } else {
@@ -152,6 +284,7 @@ async function carregarPontosTuristicos() {
         // Aguarda antes de realizar a próxima consulta
         await new Promise(resolve => setTimeout(resolve, 1000));
     }
+
     console.log("Lista completa:", pontosEncontrados);
 }
 

@@ -33,7 +33,7 @@
             </section>
             <!-- filtro de categorias -->
             <section class="categorias">
-                <button type="button" class="filtro-categoria ativo">
+                <button type="button" class="filtro-categoria ativo" data-categoria="Todos">
                     <div class="filtro-nome">
                         <img src="assets/icons/categoria-todos.svg" alt="">
                         <span>Todos</span>
@@ -41,7 +41,7 @@
                     <span class="quantidade">17</span>
                 </button>
 
-                <button type="button" class="filtro-categoria">
+                <button type="button" class="filtro-categoria" data-categoria="Museus">
                     <div class="filtro-nome">
                         <img src="assets/icons/categoria-museus.svg" alt="">
                         <span>Museus</span>
@@ -49,7 +49,7 @@
                     <span class="quantidade">3</span>
                 </button>
 
-                <button type="button" class="filtro-categoria">
+                <button type="button" class="filtro-categoria" data-categoria="Parques">
                     <div class="filtro-nome">
                         <img src="assets/icons/categoria-parques.svg" alt="">
                         <span>Parques</span>
@@ -57,7 +57,7 @@
                     <span class="quantidade">2</span>
                 </button>
 
-                <button type="button" class="filtro-categoria">
+                <button type="button" class="filtro-categoria" data-categoria="Monumentos">
                     <div class="filtro-nome">
                         <img src="assets/icons/categoria-monumentos.svg" alt="">
                         <span>Monumentos</span>
@@ -65,7 +65,7 @@
                     <span class="quantidade">2</span>
                 </button>
 
-                <button type="button" class="filtro-categoria">
+                <button type="button" class="filtro-categoria" data-categoria="Pontes">
                     <div class="filtro-nome">
                         <img src="assets/icons/categoria-pontes.svg" alt="">
                         <span>Pontes</span>
@@ -73,7 +73,7 @@
                     <span class="quantidade">1</span>
                 </button>
 
-                <button type="button" class="filtro-categoria">
+                <button type="button" class="filtro-categoria" data-categoria="Cultura">
                     <div class="filtro-nome">
                         <img src="assets/icons/categoria-cultura.svg" alt="">
                         <span>Cultura</span>
@@ -81,7 +81,7 @@
                     <span class="quantidade">2</span>
                 </button>
 
-                <button type="button" class="filtro-categoria">
+                <button type="button" class="filtro-categoria" data-categoria="Praias">
                     <div class="filtro-nome">
                         <img src="assets/icons/categoria-praias.svg" alt="">
                         <span>Praias</span>
@@ -89,7 +89,7 @@
                     <span class="quantidade">4</span>
                 </button>
 
-                <button type="button" class="filtro-categoria">
+                <button type="button" class="filtro-categoria" data-categoria="Estádios">
                     <div class="filtro-nome">
                         <img src="assets/icons/categoria-estadios.svg" alt="">
                         <span>Estádios</span>
@@ -99,6 +99,12 @@
             </section>
             <!-- pontos turisticos listados -->
             <section class="lista" id="lista-pontos">
+                <div class="lista-cabecalho">
+                    <strong id="total-pontos">0 locais</strong>
+                    <span id="categoria-atual">em todas as categorias</span>
+                </div>
+
+                <div class="lista-itens" id="lista-itens"></div>
             </section>
         </aside>
         <!-- mapa principal -->

@@ -1,3 +1,5 @@
+/* RESET E CONFIGURAÇÕES GERAIS */
+
 /* Reset CSS pra remover os estilos padrões do navegador */
 *,
 *::before,
@@ -7,13 +9,18 @@
     box-sizing: border-box;
 }
 
-/* config basica da pagina */
+/* Configuração básica da página */
 body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     font-family: 'Archivo', sans-serif;
+    height: 100vh;
+    overflow: hidden;
 }
+
+
+/* CABEÇALHO */
 
 .cabecalho {
     height: 72px;
@@ -50,17 +57,28 @@ body {
     color: #5F625C;
 }
 
+
+/* CONTEÚDO PRINCIPAL */
+
 .conteudo-principal {
     display: flex;
     flex: 1;
     min-height: 0;
 }
 
+
+/* BARRA LATERAL */
+
 .barra-lateral {
     width: 420px;
     flex-shrink: 0;
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
+
+/* Apresentação */
 
 .apresentacao {
     display: flex;
@@ -81,6 +99,9 @@ body {
     color: #5F625C;
     text-align: center;
 }
+
+
+/* FILTROS DE CATEGORIAS */
 
 .categorias {
     display: grid;
@@ -122,6 +143,58 @@ body {
     gap: 8px;
 }
 
+/* Área da listagem */
+.lista {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin-top: 20px;
+}
+
+/* Cabeçalho da lista */
+.lista-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #DADBD6;
+    flex-shrink: 0;
+}
+
+.lista-cabecalho strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: #262626;
+}
+
+.lista-cabecalho span {
+    font-size: 13px;
+    color: #5F625C;
+}
+
+/* Rolagem independente dos cards */
+.lista-itens {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.card-ponto {
+    cursor: pointer;
+    padding: 12px 10px;
+    border-bottom: 1px solid #DADBD6;
+    transition: background-color 0.2s ease;
+}
+
+/* CARD SELECIONADO */
+.card-ponto.selecionado {
+    background-color: #EAF2F9;
+}
+
+
+/* MAPA */
+
 .mapa-principal {
     flex: 1;
     background: blue;
@@ -133,7 +206,8 @@ body {
 }
 
 
-/* Personalização do popup do Leaflet */
+/* POPUPS DO LEAFLET */
+
 .leaflet-popup-content-wrapper {
     padding: 0;
     border-radius: 8px;
@@ -216,3 +290,43 @@ body {
     font-size: 20px;
     font-weight: 400;
 }
+
+
+/* CARDS DOS PONTOS TURÍSTICOS */
+
+/* Card */
+.card-ponto {
+    padding: 16px 0;
+    border-bottom: 1px solid #DADBD6;
+}
+
+/* Nome da atração */
+.card-ponto h3 {
+    display: inline;
+    font-size: 18px;
+    font-weight: 700;
+    color: #262626;
+}
+
+/* Categoria */
+.card-categoria {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1565A6;
+}
+
+/* Endereço */
+.card-endereco {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #5F625C;
+}
+
+/* Descrição */
+.card-descricao {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #262626;
+}
+
